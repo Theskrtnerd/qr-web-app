@@ -115,6 +115,15 @@ class GetGuestList(APIView):
             return Response({'Guest Not Found': 'Invalid Event Code.'}, status=status.HTTP_404_NOT_FOUND)
         return Response({'Bad Request': 'Code parameter not found in request'}, status=status.HTTP_400_BAD_REQUEST)
     
+class RandomEventView(APIView):
+    def get(self, request, format=None):
+        events = Event.objects.all()
+        if not events.exists():
+            return Response({'message': 'No events found.'}, status=status.HTTP_404_NOT_FOUND)
+        event = events.order_by('?').first()
+        return Response(EventSerializer(event).data, status=status.HTTP_200_OK)
+
+
 class GetEvent(APIView):
     serializer_class = EventSerializer
     lookup_url_kwarg = 'code'

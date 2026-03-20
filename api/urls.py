@@ -15,7 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.urls import path
-from .views import EventView, CreateEventView, GetEvent, GuestView, CreateGuestView, GetGuestList, UpdateGuestListView, SendEmailToGuestList, CheckGuestView
+from .views import EventView, CreateEventView, GetEvent, GuestView, CreateGuestView, GetGuestList, UpdateGuestListView, SendEmailToGuestList, CheckGuestView, RandomEventView
 
 urlpatterns = [
     path('', EventView.as_view()),
@@ -26,4 +26,5 @@ urlpatterns = [
     path('update-guest-list/', UpdateGuestListView.as_view(), name='update-guest-list'),
     path('send-emails/', SendEmailToGuestList.as_view(), name='send-emails'),
     path('check-guest/', CheckGuestView.as_view(), name='check-guest'),
+    path('random-event/', RandomEventView.as_view(), name='random-event'),
 ]
